@@ -168,7 +168,7 @@ function NishaExperience() {
                             <div className="nisha-photo-frame">
                                 <div className="nisha-photo-placeholder">
                                     <img
-                                        src="/public/images/Nisha.png"
+                                        src={`${import.meta.env.BASE_URL}images/Nisha.png`}
                                         alt="Nisha"
                                     />
 

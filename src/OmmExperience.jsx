@@ -96,7 +96,7 @@ export default function OmmExperience() {
 
                         <div className="omm-photo-section">
                             <div className="omm-photo-frame">
-                                <img src="/images/Omm.jpeg" alt="Omm" />
+                                <img src={`${import.meta.env.BASE_URL}images/Omm.jpeg`} alt="Omm" />
                             </div>
 
                             <h2>Mr. World Tour 🌍</h2>

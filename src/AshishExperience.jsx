@@ -185,7 +185,7 @@ function AshishExperience() {
                         <div className="ashish-photo-section">
                             <div className="ashish-photo-frame">
                                 <img
-                                    src="/public/images/ashish.jpeg"
+                                    src={`${import.meta.env.BASE_URL}images/ashish.jpeg`}
                                     alt="Ashish"
                                 />
                             </div>

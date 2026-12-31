@@ -114,7 +114,7 @@ export default function SubhasmitaExperience() {
                         <div className="subhasmita-photo-section">
                             <div className="subhasmita-photo-frame">
                                 <img
-                                    src="/images/Subhasmita.jpg"
+                                    src={`${import.meta.env.BASE_URL}images/Subhasmita.jpg`}
                                     alt="Subhasmita"
                                 />
                             </div>

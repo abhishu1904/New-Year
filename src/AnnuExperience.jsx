@@ -161,7 +161,7 @@ function AnnuExperience() {
                             <div className="annu-photo-frame">
                                 <div className="annu-photo-placeholder">
                                     <img
-                                        src="/public/images/anu.png"
+                                        src={`${import.meta.env.BASE_URL}images/anu.png`}
                                         alt="Annu"
                                     />
                                 </div>

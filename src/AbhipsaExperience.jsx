@@ -110,7 +110,7 @@ function AbhipsaExperience() {
                                 <div className="love-photo-wrapper">
                                     <div className="love-photo-frame">
                                         <img
-                                            src="/public/images/Abhipsa-love.png"
+                                            src={`${import.meta.env.BASE_URL}images/Abhipsa-love.png`}
                                             alt="My beautiful Liebe"
                                         />
                                     </div>
@@ -206,7 +206,7 @@ function AbhipsaExperience() {
                                 <div className="private-photos">
                                     <div className="private-photo-card">
                                         <img
-                                            src="/images/Abhipsa-sexy1.jpg"
+                                            src={`${import.meta.env.BASE_URL}images/Abhipsa-sexy1.jpg`}
                                             alt="Private photo of Liebe"
                                         />
                                         <span>My beautiful troublemaker ♡</span>
@@ -214,7 +214,7 @@ function AbhipsaExperience() {
 
                                     <div className="private-photo-card">
                                         <img
-                                            src="/images/Abhipsa-sexy1.png"
+                                            src={`${import.meta.env.BASE_URL}images/Abhipsa-sexy1.png`}
                                             alt="Private photo of Liebe"
                                         />
                                         <span>My favourite distraction 😈</span>
