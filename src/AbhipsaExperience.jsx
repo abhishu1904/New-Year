@@ -110,7 +110,7 @@ function AbhipsaExperience() {
                                 <div className="love-photo-wrapper">
                                     <div className="love-photo-frame">
                                         <img
-                                            src="/images/Abhipsa-love.png"
+                                            src="/public/images/Abhipsa-love.png"
                                             alt="My beautiful Liebe"
                                         />
                                     </div>
