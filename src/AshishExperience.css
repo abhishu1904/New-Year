@@ -1,0 +1,471 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* MAIN PAGE */
+
+.ashish-page {
+    min-height: 100vh;
+    padding: 45px 25px 30px;
+    color: #49372b;
+    background:
+        radial-gradient(circle at 15% 15%, #f8e6c9 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #ead1b3 0, transparent 35%),
+        #f5ead8;
+    font-family: "DM Sans", sans-serif;
+    overflow: hidden;
+}
+
+/* HEADER */
+
+.ashish-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.ashish-header>p:first-child {
+    color: #a8794c;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.ashish-header h1 {
+    margin: 12px 0;
+    color: #60442f;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(35px, 5vw, 52px);
+}
+
+.ashish-header h1 span {
+    color: #c58a50;
+}
+
+.ashish-subtitle {
+    color: #92745b;
+    font-family: "Caveat", cursive;
+    font-size: 22px;
+}
+
+/* THREE COLUMN LAYOUT */
+
+.ashish-layout {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr 1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.ashish-notes-column {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+/* FLIP NOTE CARDS */
+
+.ashish-note-card {
+    width: 100%;
+    min-height: 245px;
+    perspective: 1000px;
+}
+
+.ashish-note-inner {
+    position: relative;
+    width: 100%;
+    height: 245px;
+    transform-style: preserve-3d;
+    transition: transform 0.75s ease;
+}
+
+.ashish-note-card.flipped .ashish-note-inner {
+    transform: rotateY(180deg);
+}
+
+.ashish-note-front,
+.ashish-note-back {
+    position: absolute;
+    inset: 0;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid #dfc5a6;
+    border-radius: 8px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 8px 22px rgba(91, 63, 38, 0.10);
+}
+
+.ashish-note-front {
+    background: #fff8eb;
+}
+
+.ashish-note-back {
+    background: #f0dfc5;
+    transform: rotateY(180deg);
+}
+
+.ashish-note-front::before,
+.ashish-note-back::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed rgba(153, 112, 69, 0.25);
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.ashish-note-front>span,
+.ashish-note-back>span {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.ashish-note-front h3,
+.ashish-note-back h3 {
+    color: #65452e;
+    font-family: "Playfair Display", serif;
+    font-size: 18px;
+    margin: 5px 0 12px;
+}
+
+.ashish-note-front small {
+    color: #aa825c;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.ashish-note-back p {
+    color: #725a44;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 5px 0 15px;
+}
+
+.ashish-note-front button,
+.ashish-note-back button {
+    position: relative;
+    z-index: 2;
+    padding: 9px 20px;
+    border: 1px solid #b88a5e;
+    border-radius: 25px;
+    background: #a9794e;
+    color: #fff9f0;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.ashish-note-front button:hover,
+.ashish-note-back button:hover {
+    background: #755035;
+    transform: translateY(-2px);
+}
+
+/* NOTE VARIATIONS */
+
+.note-1 .ashish-note-front {
+    transform: rotate(-1.5deg);
+}
+
+.note-2 .ashish-note-front {
+    transform: rotate(1.5deg);
+}
+
+.note-3 .ashish-note-front {
+    transform: rotate(1.5deg);
+}
+
+.note-4 .ashish-note-front {
+    transform: rotate(-1.5deg);
+}
+
+/* CENTRE PHOTO */
+
+.ashish-photo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.ashish-photo-frame {
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 3 / 4;
+    padding: 12px;
+    background: #fffaf0;
+    border: 1px solid #d9bc98;
+    box-shadow: 0 12px 30px rgba(87, 59, 35, 0.16);
+    transform: rotate(-2deg);
+    transition: transform 0.4s ease;
+}
+
+.ashish-photo-frame:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.ashish-photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.ashish-photo-section h2 {
+    margin: 30px 0 5px;
+    color: #65452e;
+    font-family: "Caveat", cursive;
+    font-size: 31px;
+}
+
+.ashish-photo-section>p {
+    color: #99785c;
+    font-size: 11px;
+}
+
+/* FINAL BUTTON */
+
+.ashish-final-button {
+    display: block;
+    margin: 55px auto 35px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #a9794e;
+    color: #fff8eb;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.ashish-final-button:hover {
+    background: #755035;
+    transform: translateY(-3px);
+}
+
+.ashish-final-button:disabled {
+    cursor: wait;
+}
+
+/* FOOTER */
+
+.ashish-footer {
+    text-align: center;
+    color: #a38364;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding-bottom: 10px;
+}
+
+/* PAGE TRANSITION */
+
+.ashish-page-fade {
+    animation: ashishFadeOut 0.7s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes ashishFadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+/* FINAL PAGE */
+
+.ashish-final-page {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+    animation: ashishFadeIn 1s ease both;
+}
+
+.ashish-final-content {
+    width: 100%;
+    max-width: 760px;
+    padding: 60px 55px;
+    text-align: center;
+    background: rgba(255, 248, 235, 0.85);
+    border: 1px solid #dfc5a6;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(91, 63, 38, 0.12);
+}
+
+.ashish-final-icon {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.ashish-eyebrow {
+    color: #a8794c;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.ashish-final-content h1 {
+    color: #60442f;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(30px, 5vw, 45px);
+    margin: 20px 0 30px;
+}
+
+.ashish-final-content>p:not(.ashish-eyebrow) {
+    color: #765d46;
+    font-size: 13px;
+    line-height: 2;
+    margin: 18px 0;
+}
+
+.ashish-final-divider {
+    color: #b88959;
+    font-size: 22px;
+    margin: 28px 0;
+    letter-spacing: 8px;
+}
+
+.ashish-final-content h3 {
+    color: #92643e;
+    font-family: "Caveat", cursive;
+    font-size: 32px;
+}
+
+.ashish-signature {
+    display: block;
+    margin-top: 12px;
+    color: #a38364;
+    font-size: 11px;
+}
+
+/* FINAL PAGE ANIMATION */
+
+@keyframes ashishFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+    .ashish-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .ashish-photo-section {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .ashish-notes-column {
+        grid-row: 2;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .ashish-page {
+        padding: 35px 16px 25px;
+    }
+
+    .ashish-header {
+        margin-bottom: 35px;
+    }
+
+    .ashish-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .ashish-photo-section {
+        order: 1;
+        width: 100%;
+    }
+
+    .ashish-notes-column {
+        order: 2;
+        width: 100%;
+        gap: 25px;
+    }
+
+    .ashish-photo-frame {
+        max-width: 290px;
+    }
+
+    .ashish-note-card {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .ashish-final-content {
+        padding: 42px 22px;
+    }
+
+    .ashish-final-content>p:not(.ashish-eyebrow) {
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .ashish-final-content h3 {
+        font-size: 28px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ashish-note-inner,
+    .ashish-page-fade,
+    .ashish-final-page {
+        animation: none;
+        transition: none;
+    }
+}
+
+
+/* FINAL PAGE PERSONAL TOUCH */
+
+.ashish-final-content h2 {
+    color: #a8794c;
+    font-family: "Caveat", cursive;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.ashish-final-content {
+    position: relative;
+}
+
+.ashish-final-content::before {
+    content: "✦";
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    color: #c59a6b;
+    font-size: 22px;
+    opacity: 0.7;
+}

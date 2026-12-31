@@ -1,0 +1,808 @@
+* {
+    box-sizing: border-box;
+}
+
+.abhipsa-experience {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    font-family: Georgia, serif;
+}
+
+.flower-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #050505;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.flower-svg {
+    width: min(100%, 420px);
+    height: min(75vh, 600px);
+    overflow: visible;
+}
+
+/* STEM */
+
+.flower-stem {
+    fill: none;
+    stroke: #478b4d;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    animation: growStem 2s ease-out forwards;
+}
+
+@keyframes growStem {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* LEAVES */
+
+.flower-leaf {
+    fill: #398b48;
+    stroke: #65ad65;
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    transform: scale(0);
+    animation: growLeaf 1s cubic-bezier(.2, .8, .3, 1) forwards;
+}
+
+.leaf-one {
+    animation-delay: 1s;
+}
+
+.leaf-two {
+    animation-delay: 1.3s;
+}
+
+.leaf-three {
+    animation-delay: 1.6s;
+}
+
+.leaf-four {
+    animation-delay: 1.9s;
+}
+
+.leaf-five {
+    animation-delay: 2.2s;
+}
+
+@keyframes growLeaf {
+    to {
+        transform: scale(1);
+    }
+}
+
+/* FLOWER */
+
+
+/* FLOWER BUD */
+
+.flower-bud {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transform: scale(0);
+    animation: showBud 0.8s ease-out 2.5s forwards;
+}
+
+.flower-petal {
+    stroke: #ffb6d0;
+    stroke-width: 2;
+    transform-box: view-box;
+    transform-origin: 180px 250px;
+}
+
+/* BACK PETALS */
+
+.petal-back-left {
+    fill: #d95d8d;
+    transform: rotate(-12deg) scale(0.1);
+    animation: openBackLeft 1.4s ease-out 3.4s forwards;
+}
+
+.petal-back-right {
+    fill: #e879a2;
+    transform: rotate(12deg) scale(0.1);
+    animation: openBackRight 1.4s ease-out 3.4s forwards;
+}
+
+/* FRONT PETALS */
+
+.petal-left {
+    fill: #ed80aa;
+    transform: rotate(0deg) scale(0.1);
+    animation: openLeft 1.5s cubic-bezier(.2, .8, .2, 1) 3.5s forwards;
+}
+
+.petal-right {
+    fill: #f49cbd;
+    transform: rotate(0deg) scale(0.1);
+    animation: openRight 1.5s cubic-bezier(.2, .8, .2, 1) 3.5s forwards;
+}
+
+.petal-center {
+    fill: #ffb7d0;
+    transform: scaleY(0.15);
+    animation: openCenter 1.5s ease-out 3.6s forwards;
+}
+
+/* PETAL MOVEMENTS */
+
+@keyframes showBud {
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes openBackLeft {
+    to {
+        transform: rotate(-28deg) scale(1);
+    }
+}
+
+@keyframes openBackRight {
+    to {
+        transform: rotate(28deg) scale(1);
+    }
+}
+
+@keyframes openLeft {
+    to {
+        transform: rotate(-35deg) scale(1);
+    }
+}
+
+@keyframes openRight {
+    to {
+        transform: rotate(35deg) scale(1);
+    }
+}
+
+@keyframes openCenter {
+    to {
+        transform: scaleY(1);
+    }
+}
+
+/* TEXT */
+
+.flower-intro-text {
+    position: absolute;
+    bottom: 12%;
+    padding: 0 15px;
+    color: #f6b8d0;
+    font-size: clamp(13px, 3vw, 17px);
+    letter-spacing: 2px;
+    text-align: center;
+    animation: gentleGlow 2s infinite alternate;
+}
+
+@keyframes gentleGlow {
+    from {
+        opacity: .4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* MAIN PAGE */
+
+.abhipsa-main {
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #fce4ec;
+    color: #713b50;
+    animation: pinkReveal 1.5s ease forwards;
+}
+
+.abhipsa-main h1 {
+    font-size: clamp(30px, 7vw, 54px);
+    font-weight: 500;
+}
+
+@keyframes pinkReveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .flower-stem,
+    .flower-leaf,
+    .flower-bud,
+    .flower-intro-text {
+        animation-duration: 0.01ms;
+        animation-delay: 0ms;
+    }
+}
+
+
+/* ================================
+   ABHIPSA - PAGE 1 LOVE LETTER
+================================ */
+
+.love-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    padding: 55px 7%;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 10% 10%, #f9dce8 0, transparent 35%),
+        radial-gradient(circle at 90% 85%, #e9dff5 0, transparent 35%),
+        #fff9f6;
+    color: #654253;
+    animation: lovePageAppear 1s ease forwards;
+}
+
+@keyframes lovePageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADING */
+
+.love-page-heading {
+    text-align: center;
+    margin: 0 auto 45px;
+}
+
+.love-page-heading span {
+    color: #b46c8a;
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.love-page-heading h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 7vw, 72px);
+    font-weight: 400;
+    font-style: italic;
+    color: #a44f75;
+    margin: 15px 0 10px;
+}
+
+.love-page-heading p {
+    font-size: 15px;
+    color: #977387;
+    letter-spacing: 1px;
+}
+
+/* MAIN CONTENT */
+
+.love-content {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: start;
+    gap: 55px;
+}
+
+/* PHOTO */
+
+.love-photo-wrapper {
+    position: sticky;
+    top: 35px;
+    text-align: center;
+}
+
+.love-photo-frame {
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #ead4df;
+    border-radius: 5px;
+    box-shadow: 0 15px 45px rgba(120, 70, 95, 0.14);
+    transform: rotate(-2deg);
+}
+
+.love-photo-frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 2px;
+}
+
+.photo-caption {
+    margin-top: 22px;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+    color: #a45d7e;
+}
+
+/* LOVE LETTER */
+
+.love-letter {
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid #f0dce5;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(130, 80, 105, 0.06);
+}
+
+.love-letter p {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.95;
+    color: #705264;
+    margin: 0 0 20px;
+}
+
+.love-letter strong {
+    color: #c04e7c;
+}
+
+.love-letter .love-ending {
+    margin-top: 30px;
+    color: #a45d7e;
+    font-style: italic;
+}
+
+.love-letter h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(24px, 4vw, 34px);
+    color: #bd4f7e;
+    line-height: 1.4;
+    margin: 15px 0;
+}
+
+.love-letter .love-final-line {
+    font-style: italic;
+    color: #a16e87;
+}
+
+/* NEXT BUTTON */
+
+.love-next-area {
+    text-align: center;
+    margin: 55px auto 30px;
+}
+
+.love-next-area p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #96617b;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.love-next-button {
+    border: none;
+    padding: 15px 32px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #d879a0, #b84f7d);
+    color: white;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(184, 79, 125, 0.2);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.love-next-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(184, 79, 125, 0.3);
+}
+
+.love-footer {
+    text-align: center;
+    color: #b68ba0;
+    font-size: 10px;
+    letter-spacing: 3px;
+    padding: 25px 0 5px;
+}
+
+/* MOBILE FIRST ADJUSTMENTS */
+
+@media (max-width: 700px) {
+    .love-page {
+        padding: 38px 18px 25px;
+    }
+
+    .love-page-heading {
+        margin-bottom: 30px;
+    }
+
+    .love-page-heading span {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+    }
+
+    .love-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        width: 100%;
+    }
+
+    .love-photo-wrapper {
+        position: static;
+        width: min(78%, 290px);
+    }
+
+    .love-photo-frame {
+        padding: 9px;
+    }
+
+    .love-letter {
+        width: 100%;
+        padding: 23px 19px;
+        border-radius: 14px;
+    }
+
+    .love-letter p {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+
+    .love-next-area {
+        margin-top: 38px;
+    }
+
+    .love-next-area p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .love-next-button {
+        min-height: 48px;
+        padding: 14px 28px;
+    }
+}
+
+
+/* PAGE 2 - PRIVATE CONFESSION */
+
+.private-page {
+    min-height: 100vh;
+    padding: 65px 7%;
+    background:
+        radial-gradient(ellipse at top, #48101d 0%, transparent 55%),
+        linear-gradient(145deg, #080607, #16090d 55%, #080607);
+    color: #fff1f3;
+    font-family: inherit;
+}
+
+.private-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.private-heading span {
+    color: #e6a0ae;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.private-heading h1 {
+    color: #ffb6c5;
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 55px);
+    margin: 18px 0;
+    text-shadow: 0 0 25px #a51e3b66;
+}
+
+.private-heading p {
+    color: #c9aeb4;
+    font-size: 14px;
+}
+
+.private-layout {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.private-photos {
+    display: grid;
+    gap: 25px;
+}
+
+.private-photo-card {
+    padding: 12px;
+    background: #211116;
+    border: 1px solid #713044;
+    border-radius: 15px;
+    box-shadow: 0 12px 35px #0008;
+}
+
+.private-photo-card img {
+    width: 100%;
+    display: block;
+    border-radius: 9px;
+    object-fit: cover;
+    max-height: 420px;
+}
+
+.private-photo-card span {
+    display: block;
+    text-align: center;
+    color: #e6a0ae;
+    font-family: Georgia, serif;
+    font-style: italic;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.private-letter {
+    background: linear-gradient(145deg, #211117, #130b0e);
+    border: 1px solid #713044;
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 15px 45px #0007;
+}
+
+.private-letter h2 {
+    color: #ffb6c5;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin: 0 0 25px;
+}
+
+.private-letter p {
+    color: #e5cbd0;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+.private-letter .private-ending {
+    color: #ff9eb3;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.private-next-button {
+    display: block;
+    margin: 45px auto 10px;
+    padding: 15px 30px;
+    border: 1px solid #d65a78;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #8f1837, #c12c50);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 8px 25px #a51e3b44;
+}
+
+.private-next-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px #d42d594d;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .private-page {
+        padding: 45px 18px;
+    }
+
+    .private-heading {
+        margin-bottom: 35px;
+    }
+
+    .private-heading span {
+        letter-spacing: 2px;
+    }
+
+    .private-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .private-photos {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .private-photo-card {
+        padding: 7px;
+    }
+
+    .private-photo-card img {
+        height: 190px;
+    }
+
+    .private-photo-card span {
+        font-size: 11px;
+    }
+
+    .private-letter {
+        padding: 23px 19px;
+    }
+
+    .private-letter h2 {
+        font-size: 23px;
+    }
+
+    .private-letter p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+}
+
+@media (max-width: 380px) {
+    .private-photos {
+        grid-template-columns: 1fr;
+    }
+
+    .private-photo-card img {
+        height: auto;
+        max-height: 380px;
+    }
+}
+
+
+/* PAGE 3 - HAPPY NEW YEAR 2027 */
+
+.final-love-page {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 20px;
+    background:
+        radial-gradient(circle at 50% 15%, #612039 0%, transparent 45%),
+        linear-gradient(145deg, #100a12, #28101e, #100a12);
+    color: #fff1f5;
+    text-align: center;
+}
+
+.final-glow {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    background: #d52e7040;
+    filter: blur(100px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.final-love-content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    animation: finalAppear 1.2s ease both;
+}
+
+.final-small {
+    color: #e9a9c0;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.final-heart {
+    font-size: 65px;
+    margin: 25px 0 12px;
+    animation: heartBeat 1.5s infinite;
+}
+
+.final-love-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(40px, 8vw, 75px);
+    color: #fff0f5;
+    margin: 10px 0;
+}
+
+.final-love-content h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 5vw, 42px);
+    color: #ff9fbd;
+    margin: 12px 0 30px;
+}
+
+.final-message {
+    color: #e8d2dc;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 18px auto;
+}
+
+.final-love-content h3 {
+    color: #ffb4cb;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin: 35px 0 25px;
+}
+
+.final-signature {
+    color: #e9a9c0;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.final-stars {
+    color: #ffb4cb;
+    font-size: 22px;
+    margin-top: 35px;
+    letter-spacing: 5px;
+}
+
+@keyframes finalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartBeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+@media (max-width: 600px) {
+    .final-love-page {
+        padding: 45px 22px;
+    }
+
+    .final-small {
+        letter-spacing: 2px;
+        font-size: 10px;
+    }
+
+    .final-message {
+        font-size: 14px;
+    }
+
+    .final-love-content h3 {
+        font-size: 22px;
+    }
+}

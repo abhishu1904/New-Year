@@ -1,0 +1,472 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* MAIN PAGE */
+
+.annu-page {
+    min-height: 100vh;
+    padding: 45px 5%;
+    background:
+        radial-gradient(circle at 10% 15%, #ffe2ed 0, transparent 30%),
+        radial-gradient(circle at 90% 85%, #e8ddff 0, transparent 30%),
+        linear-gradient(135deg, #fffaf5, #fff0f5, #f8f2ff);
+    color: #805e72;
+    font-family: "Poppins", sans-serif;
+}
+
+/* HEADER */
+
+.annu-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.annu-header>p:first-child {
+    color: #bd7798;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.annu-header h1 {
+    margin: 10px 0;
+    color: #a76587;
+    font-family: "Fredoka", sans-serif;
+    font-size: clamp(42px, 6vw, 65px);
+}
+
+.annu-header h1 span {
+    color: #e28db0;
+}
+
+.annu-header .annu-subtitle {
+    color: #a7899a;
+    font-family: "Caveat", cursive;
+    font-size: 25px;
+}
+
+/* MAIN LAYOUT */
+
+.annu-layout {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr 1fr;
+    align-items: center;
+    gap: 28px;
+}
+
+.annu-notes-column {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* NOTE CARDS */
+
+.annu-note-card {
+    min-height: 255px;
+    perspective: 1000px;
+}
+
+.annu-note-inner {
+    position: relative;
+    width: 100%;
+    min-height: 255px;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(.2, .7, .2, 1);
+}
+
+.annu-note-card.flipped .annu-note-inner {
+    transform: rotateY(180deg);
+}
+
+.annu-note-front,
+.annu-note-back {
+    position: absolute;
+    inset: 0;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 25px rgba(160, 105, 135, 0.12);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.annu-note-front {
+    background: linear-gradient(145deg, #fff5f7, #f9e9f1);
+}
+
+.annu-note-back {
+    background: linear-gradient(145deg, #fffaf1, #f4eaff);
+    transform: rotateY(180deg);
+}
+
+.annu-note-front>span,
+.annu-note-back>span {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.annu-note-front h3,
+.annu-note-back h3 {
+    color: #aa6c8b;
+    font-family: "Fredoka", sans-serif;
+    font-size: 19px;
+    margin: 5px 0 12px;
+}
+
+.annu-note-front small {
+    color: #c28aa5;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin: 5px 0 15px;
+}
+
+.annu-note-back p {
+    color: #806b79;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 5px 0 15px;
+}
+
+.annu-note-front button,
+.annu-note-back button {
+    border: none;
+    border-radius: 25px;
+    padding: 10px 20px;
+    background: #d991b0;
+    color: white;
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.annu-note-front button:hover,
+.annu-note-back button:hover {
+    background: #b96e91;
+    transform: translateY(-2px);
+}
+
+/* CENTRE PHOTO */
+
+.annu-photo-section {
+    text-align: center;
+    padding: 15px 0;
+}
+
+.annu-photo-frame {
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 1 / 1;
+    margin: auto;
+    padding: 13px;
+    background: #fffdf9;
+    border: 1px solid #f1dce5;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(150, 100, 125, 0.17);
+    transform: rotate(-2deg);
+}
+
+.annu-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at top left, #ffe3ed, transparent 55%),
+        linear-gradient(145deg, #f8eafa, #fff3ed);
+    border: 1px dashed #dfb2c7;
+    border-radius: 3px;
+}
+
+.annu-photo-placeholder span {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.annu-photo-placeholder p {
+    color: #a66c8b;
+    font-family: "Caveat", cursive;
+    font-size: 30px;
+    margin: 0;
+}
+
+.annu-photo-placeholder small {
+    color: #ad91a0;
+    font-size: 10px;
+}
+
+.annu-photo-section h2 {
+    margin: 28px 0 5px;
+    color: #a76d8b;
+    font-family: "Caveat", cursive;
+    font-size: 32px;
+}
+
+.annu-photo-section>p {
+    color: #9b8491;
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+.annu-footer {
+    margin: 55px auto 10px;
+    text-align: center;
+    color: #b77c99;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+    .annu-page {
+        padding: 35px 3%;
+    }
+
+    .annu-layout {
+        gap: 15px;
+    }
+
+    .annu-note-card,
+    .annu-note-inner {
+        min-height: 270px;
+    }
+
+    .annu-note-front,
+    .annu-note-back {
+        padding: 18px 12px;
+    }
+
+    .annu-note-back p {
+        font-size: 11px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .annu-page {
+        padding: 35px 18px;
+    }
+
+    .annu-header {
+        margin-bottom: 30px;
+    }
+
+    .annu-header>p:first-child {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .annu-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .annu-photo-section {
+        order: 0;
+        width: 100%;
+    }
+
+    .annu-photo-frame {
+        max-width: 300px;
+    }
+
+    .annu-notes-column {
+        width: 100%;
+        gap: 20px;
+    }
+
+    .annu-note-card,
+    .annu-note-inner {
+        min-height: 250px;
+    }
+
+    .annu-note-front,
+    .annu-note-back {
+        padding: 22px 18px;
+    }
+
+    .annu-note-back p {
+        font-size: 12px;
+    }
+
+    .annu-footer {
+        line-height: 1.8;
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .annu-note-inner,
+    .annu-note-front button,
+    .annu-note-back button {
+        transition: none;
+    }
+}
+
+
+/* FINAL PAGE TRANSITION */
+
+.annu-page-fade {
+    animation: annuFadeOut 0.7s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes annuFadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+/* FINAL PAGE */
+
+.annu-final-page {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 20px;
+    animation: annuFadeIn 1s ease both;
+}
+
+.annu-final-content {
+    width: 100%;
+    max-width: 760px;
+    padding: 65px 55px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid #f2dce7;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(160, 105, 135, 0.12);
+}
+
+.final-flower {
+    display: block;
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.final-eyebrow {
+    color: #bd7798;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.annu-final-content h1 {
+    color: #a76587;
+    font-family: "Fredoka", sans-serif;
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 18px 0 30px;
+}
+
+.annu-final-content h2 {
+    color: #b47795;
+    font-family: "Caveat", cursive;
+    font-size: 35px;
+}
+
+.annu-final-content>p:not(.final-eyebrow) {
+    color: #806b79;
+    font-size: 14px;
+    line-height: 2;
+    margin: 18px 0;
+}
+
+.final-divider {
+    color: #d78cac;
+    font-size: 22px;
+    margin: 30px 0;
+    letter-spacing: 8px;
+}
+
+.annu-final-content h3 {
+    color: #bd7195;
+    font-family: "Caveat", cursive;
+    font-size: 34px;
+}
+
+.final-signature {
+    display: block;
+    margin-top: 12px;
+    color: #a88799;
+    font-size: 12px;
+}
+
+@keyframes annuFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* BUTTON */
+
+.annu-final-button {
+    display: block;
+    margin: 40px auto 0;
+    padding: 14px 27px;
+    border: none;
+    border-radius: 30px;
+    background: #d991b0;
+    color: white;
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.annu-final-button:hover {
+    background: #b96e91;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    .annu-final-page {
+        padding: 25px 5px;
+    }
+
+    .annu-final-content {
+        padding: 45px 22px;
+    }
+
+    .annu-final-content>p:not(.final-eyebrow) {
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .annu-final-content h3 {
+        font-size: 29px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .annu-page-fade,
+    .annu-final-page {
+        animation: none;
+    }
+}

@@ -1,0 +1,452 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+.subhasmita-experience {
+    min-height: 100vh;
+    padding: 45px 20px;
+    color: #51445d;
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #f5dff0 0%, transparent 35%),
+        radial-gradient(circle at 90% 90%, #e4ddf9 0%, transparent 35%),
+        linear-gradient(135deg, #fff8fc, #f3efff, #fffaf7);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.subhasmita-fade-out {
+    opacity: 0;
+    transform: translateY(15px);
+}
+
+/* HEADER */
+
+.subhasmita-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.subhasmita-top-label {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid #e8c9e2;
+    border-radius: 30px;
+    color: #a16b9a;
+    background: #ffffffb8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.subhasmita-header h1 {
+    margin: 18px 0 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 62px);
+    color: #805c88;
+}
+
+.subhasmita-header p {
+    color: #a28ba7;
+    font-size: 15px;
+}
+
+/* MAIN SCRAPBOOK */
+
+.subhasmita-scrapbook {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+/* FLIP NOTES */
+
+.subhasmita-note {
+    height: 390px;
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+.subhasmita-note-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(.2, .7, .3, 1);
+}
+
+.subhasmita-note.flipped .subhasmita-note-inner {
+    transform: rotateY(180deg);
+}
+
+.subhasmita-note-front,
+.subhasmita-note-back {
+    position: absolute;
+    inset: 0;
+    padding: 25px;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 12px 30px rgba(100, 65, 110, 0.10);
+}
+
+/* HER CARD */
+
+.her-note .subhasmita-note-front {
+    background: linear-gradient(145deg, #fff5fb, #f8e5f1);
+    border: 1px solid #eccce1;
+}
+
+.her-note .subhasmita-note-back {
+    background: linear-gradient(145deg, #fff1f8, #f9e8f2);
+    border: 1px solid #e8c4da;
+    transform: rotateY(180deg);
+}
+
+/* MY CARD */
+
+.my-note .subhasmita-note-front {
+    background: linear-gradient(145deg, #f6f1ff, #eae5fa);
+    border: 1px solid #d8c9ec;
+}
+
+.my-note .subhasmita-note-back {
+    background: linear-gradient(145deg, #f0ebff, #e8e5fa);
+    border: 1px solid #d4c6eb;
+    transform: rotateY(180deg);
+}
+
+.subhasmita-note-front>span {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.subhasmita-note-front h2,
+.subhasmita-note-back h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #85628e;
+    margin-bottom: 12px;
+}
+
+.subhasmita-note-front p {
+    color: #a58eaa;
+    font-size: 13px;
+}
+
+.subhasmita-note-front small {
+    margin-top: 25px;
+    color: #ae8eac;
+    font-size: 11px;
+}
+
+.subhasmita-note-back h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.subhasmita-message {
+    color: #6e6075;
+    font-size: 12.5px;
+    line-height: 1.75;
+    text-align: left;
+    overflow-y: auto;
+    width: 100%;
+    padding: 3px 7px;
+    scrollbar-width: thin;
+    scrollbar-color: #d8b9d4 transparent;
+}
+
+.subhasmita-note-back small {
+    margin-top: 12px;
+    color: #a58eaa;
+    font-size: 10px;
+}
+
+/* PHOTO */
+
+.subhasmita-photo-section {
+    text-align: center;
+    position: relative;
+}
+
+.subhasmita-photo-frame {
+    width: 100%;
+    max-width: 330px;
+    aspect-ratio: 3 / 4;
+    padding: 12px;
+    margin: auto;
+    background: #ffffff;
+    border: 1px solid #e8d8e9;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(100, 65, 110, 0.15);
+    transform: rotate(-2deg);
+    transition: transform 0.4s ease;
+}
+
+.subhasmita-photo-frame:hover {
+    transform: rotate(0deg) scale(1.025);
+}
+
+.subhasmita-photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 5px;
+}
+
+.subhasmita-photo-section h2 {
+    margin: 25px 0 5px;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #805c88;
+}
+
+.subhasmita-photo-section p {
+    color: #a28ba7;
+    font-size: 13px;
+}
+
+.subhasmita-photo-star {
+    display: block;
+    color: #d9a6c8;
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+/* NEXT BUTTON */
+
+.subhasmita-next-button {
+    display: block;
+    margin: 50px auto 25px;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #a777a9, #c18bb9);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(150, 100, 155, 0.22);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.subhasmita-next-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(150, 100, 155, 0.3);
+}
+
+.subhasmita-footer {
+    text-align: center;
+    color: #b29db5;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+/* FINAL PAGE */
+
+.subhasmita-final-page {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+    animation: subhasmita-appear 1s ease both;
+}
+
+.subhasmita-final-content {
+    width: 100%;
+    max-width: 750px;
+    padding: 55px 45px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #ead8ed;
+    border-radius: 28px;
+    box-shadow: 0 15px 45px rgba(120, 80, 130, 0.12);
+}
+
+.subhasmita-final-icon {
+    display: block;
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.subhasmita-final-subtitle {
+    color: #ad82ac;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.subhasmita-final-content h1 {
+    font-family: 'Playfair Display', serif;
+    color: #805c88;
+    font-size: clamp(32px, 5vw, 47px);
+    margin: 18px 0 25px;
+}
+
+.subhasmita-final-content h2 {
+    color: #9b719d;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.subhasmita-final-message {
+    max-width: 580px;
+    margin: auto;
+}
+
+.subhasmita-final-message p {
+    color: #75677b;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.subhasmita-final-decoration {
+    margin: 30px auto;
+    padding: 18px;
+    background: #fbf0f8;
+    border: 1px dashed #e2c4df;
+    border-radius: 15px;
+    color: #a475a0;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+}
+
+.subhasmita-final-content h3 {
+    color: #9b719d;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-top: 25px;
+}
+
+.subhasmita-signature {
+    color: #a77da6;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.subhasmita-bottom-heart {
+    display: block;
+    color: #d69ac3;
+    font-size: 35px;
+    margin-top: 25px;
+}
+
+/* ANIMATION */
+
+@keyframes subhasmita-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .subhasmita-scrapbook {
+        grid-template-columns: 1fr 1fr;
+        max-width: 700px;
+        gap: 25px;
+    }
+
+    .subhasmita-photo-section {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        margin-bottom: 20px;
+    }
+
+    .subhasmita-note {
+        grid-row: 2;
+        height: 370px;
+    }
+
+    .subhasmita-photo-frame {
+        max-width: 280px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+    .subhasmita-experience {
+        padding: 35px 15px;
+    }
+
+    .subhasmita-header {
+        margin-bottom: 30px;
+    }
+
+    .subhasmita-scrapbook {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .subhasmita-photo-section {
+        order: 0;
+        width: 100%;
+    }
+
+    .subhasmita-note {
+        width: 100%;
+        height: 350px;
+    }
+
+    .her-note {
+        order: 1;
+    }
+
+    .my-note {
+        order: 2;
+    }
+
+    .subhasmita-note-front,
+    .subhasmita-note-back {
+        padding: 22px;
+    }
+
+    .subhasmita-message {
+        font-size: 12px;
+    }
+
+    .subhasmita-final-content {
+        padding: 40px 22px;
+    }
+
+    .subhasmita-final-message p {
+        font-size: 14px;
+    }
+
+    .subhasmita-final-decoration {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .subhasmita-note-inner,
+    .subhasmita-photo-frame,
+    .subhasmita-experience {
+        transition: none;
+    }
+
+    .subhasmita-final-page {
+        animation: none;
+    }
+}

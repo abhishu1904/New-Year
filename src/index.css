@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-heading: 'Fredoka', sans-serif;
+  --font-script: 'Pacifico', cursive;
+  --font-body: 'Poppins', sans-serif;
+  --font-party: 'Bungee', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+}

@@ -1,0 +1,482 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap');
+
+/* MAIN PAGE */
+
+.nisha-page {
+    min-height: 100vh;
+    padding: 45px 25px 30px;
+    color: #654b69;
+    background:
+        radial-gradient(circle at 15% 15%, #f9e4f4 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #e8e0fb 0, transparent 35%),
+        #f8f0fa;
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+}
+
+/* HEADER */
+
+.nisha-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.nisha-header>p:first-child {
+    color: #ad82b7;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.nisha-header h1 {
+    margin: 12px 0;
+    color: #805d89;
+    font-family: "Fredoka", sans-serif;
+    font-size: clamp(35px, 5vw, 52px);
+}
+
+.nisha-header h1 span {
+    color: #d78dbb;
+}
+
+.nisha-subtitle {
+    color: #a783ac;
+    font-family: "Caveat", cursive;
+    font-size: 23px;
+}
+
+/* THREE COLUMN LAYOUT */
+
+.nisha-layout {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr 1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.nisha-notes-column {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+/* FLIP NOTE CARDS */
+
+.nisha-note-card {
+    width: 100%;
+    min-height: 245px;
+    perspective: 1000px;
+}
+
+.nisha-note-inner {
+    position: relative;
+    width: 100%;
+    height: 245px;
+    transform-style: preserve-3d;
+    transition: transform 0.75s ease;
+}
+
+.nisha-note-card.flipped .nisha-note-inner {
+    transform: rotateY(180deg);
+}
+
+.nisha-note-front,
+.nisha-note-back {
+    position: absolute;
+    inset: 0;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid #e7cde8;
+    border-radius: 14px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 8px 22px rgba(125, 83, 137, 0.10);
+}
+
+.nisha-note-front {
+    background: #fff8ff;
+}
+
+.nisha-note-back {
+    background: #f0e5f7;
+    transform: rotateY(180deg);
+}
+
+.nisha-note-front::before,
+.nisha-note-back::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed rgba(173, 130, 183, 0.35);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.nisha-note-front>span,
+.nisha-note-back>span {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.nisha-note-front h3,
+.nisha-note-back h3 {
+    color: #805d89;
+    font-family: "Fredoka", sans-serif;
+    font-size: 18px;
+    margin: 5px 0 12px;
+}
+
+.nisha-note-front small {
+    color: #b58dbb;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.nisha-note-back p {
+    color: #806a86;
+    font-size: 11px;
+    line-height: 1.8;
+    margin: 5px 0 15px;
+}
+
+.nisha-note-front button,
+.nisha-note-back button {
+    position: relative;
+    z-index: 2;
+    padding: 9px 20px;
+    border: 1px solid #c69acb;
+    border-radius: 25px;
+    background: #c18bc9;
+    color: white;
+    font-family: "Poppins", sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.nisha-note-front button:hover,
+.nisha-note-back button:hover {
+    background: #9869a4;
+    transform: translateY(-2px);
+}
+
+/* NOTE ROTATIONS */
+
+.note-1 .nisha-note-front {
+    transform: rotate(-1.5deg);
+}
+
+.note-2 .nisha-note-front {
+    transform: rotate(1.5deg);
+}
+
+.note-3 .nisha-note-front {
+    transform: rotate(1.5deg);
+}
+
+.note-4 .nisha-note-front {
+    transform: rotate(-1.5deg);
+}
+
+/* CENTRE PHOTO */
+
+.nisha-photo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.nisha-photo-frame {
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 1 / 1;
+    padding: 12px;
+    background: #fffaff;
+    border: 1px solid #e4cce9;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(125, 83, 137, 0.15);
+    transform: rotate(-2deg);
+    transition: transform 0.4s ease;
+}
+
+.nisha-photo-frame:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.nisha-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #f6e9f8, #fcebf3);
+}
+
+.nisha-photo-placeholder span {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.nisha-photo-placeholder p {
+    color: #956c9e;
+    font-family: "Fredoka", sans-serif;
+    font-size: 20px;
+}
+
+.nisha-photo-placeholder small {
+    color: #b58dbb;
+    font-size: 10px;
+}
+
+.nisha-photo-section h2 {
+    margin: 30px 0 5px;
+    color: #956b9c;
+    font-family: "Caveat", cursive;
+    font-size: 31px;
+}
+
+.nisha-photo-section>p {
+    color: #a783ac;
+    font-size: 11px;
+}
+
+/* FINAL BUTTON */
+
+.nisha-final-button {
+    display: block;
+    margin: 55px auto 35px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #c18bc9;
+    color: white;
+    font-family: "Poppins", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.nisha-final-button:hover {
+    background: #9869a4;
+    transform: translateY(-3px);
+}
+
+.nisha-final-button:disabled {
+    cursor: wait;
+}
+
+/* FOOTER */
+
+.nisha-footer {
+    text-align: center;
+    color: #b18bb8;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding-bottom: 10px;
+}
+
+/* PAGE TRANSITION */
+
+.nisha-page-fade {
+    animation: nishaFadeOut 0.7s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes nishaFadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+/* FINAL PAGE */
+
+.nisha-final-page {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+    animation: nishaFadeIn 1s ease both;
+}
+
+.nisha-final-content {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    padding: 60px 55px;
+    text-align: center;
+    background: rgba(255, 250, 255, 0.85);
+    border: 1px solid #e7cde8;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(125, 83, 137, 0.12);
+}
+
+.nisha-final-content::before {
+    content: "♡";
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    color: #d78dbb;
+    font-size: 25px;
+}
+
+.nisha-final-icon {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.nisha-eyebrow {
+    color: #ad82b7;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.nisha-final-content h1 {
+    color: #805d89;
+    font-family: "Fredoka", sans-serif;
+    font-size: clamp(32px, 5vw, 45px);
+    margin: 20px 0 30px;
+}
+
+.nisha-final-content>p:not(.nisha-eyebrow) {
+    color: #806a86;
+    font-size: 13px;
+    line-height: 2;
+    margin: 18px 0;
+}
+
+.nisha-final-divider {
+    color: #d18fbc;
+    font-size: 22px;
+    margin: 28px 0;
+    letter-spacing: 8px;
+}
+
+.nisha-final-content h3 {
+    color: #b477a6;
+    font-family: "Caveat", cursive;
+    font-size: 32px;
+}
+
+.nisha-signature {
+    display: block;
+    margin-top: 12px;
+    color: #a783ac;
+    font-size: 11px;
+}
+
+@keyframes nishaFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+    .nisha-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .nisha-photo-section {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .nisha-notes-column {
+        grid-row: 2;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .nisha-page {
+        padding: 35px 16px 25px;
+    }
+
+    .nisha-header {
+        margin-bottom: 35px;
+    }
+
+    .nisha-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .nisha-photo-section {
+        order: 1;
+        width: 100%;
+    }
+
+    .nisha-notes-column {
+        order: 2;
+        width: 100%;
+        gap: 25px;
+    }
+
+    .nisha-photo-frame {
+        max-width: 290px;
+    }
+
+    .nisha-note-card {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .nisha-final-content {
+        padding: 42px 22px;
+    }
+
+    .nisha-final-content>p:not(.nisha-eyebrow) {
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .nisha-final-content h3 {
+        font-size: 28px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nisha-note-inner,
+    .nisha-page-fade,
+    .nisha-final-page {
+        animation: none;
+        transition: none;
+    }
+}
+
+.nisha-photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
