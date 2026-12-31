@@ -88,7 +88,7 @@ function BeboExperience() {
 
                         <div className="bebo-photo-section">
                             <div className="bebo-photo-frame">
-                                <img src={`${import.meta.env.BASE_URL}images/bebo.jpg`} alt="Bebo" />
+                                <img src={`${import.meta.env.BASE_URL}images/Bebo.jpg`} alt="Bebo" />
                             </div>
 
                             <h2>Our Little Angel ✨</h2>
